@@ -83,4 +83,7 @@ yarn-debug.log*
 !/storage/.keep
 /public/uploads
 
-.kamal
+/bin
+/tmp
+/log
+/.kamal
