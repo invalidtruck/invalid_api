@@ -11,16 +11,20 @@ class PostsController < ApplicationController
   end
   def create
       post = current_user.posts.new(post_params)
-
       if post.save
-        render json: PostSerializer.new(post).serializable_hash(serializer_options), status: :created
+        NotificationService.send_email(
+          to: current_user.email,
+          subject: "New Post Created",
+          body: "Your post '#{post.title}' has been successfully created."
+        )
+        render json: PostSerializer.new(post).serializable_hash, status: :created
       else
         render json: { errors: post.errors }, status: :unprocessable_entity
       end
   end
   def update
     if @post.update(post_params)
-     render json: PostSerializer.new(@post).serializable_hash(serializer_options)
+    render json: PostSerializer.new(@post).serializable_hash
     else
       render json: @post.errors, status: :unprocessable_entity
     end
